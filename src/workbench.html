@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Dosimeter Workbench</title>
+<style>
+:root{--bg:#0b0b0f;--panel:#14141b;--line:#262633;--gold:#d4af6a;--goldl:#f3e2b8;--text:#e8e4dc;--muted:#9a958a;--ok:#6fcf97;--warn:#e6c07b;--fail:#e06a6a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#1c1a22,#0b0b0f 60%);color:var(--text);font:15px/1.55 -apple-system,"Segoe UI","Noto Sans",sans-serif}
+main{max-width:1200px;margin:0 auto;padding:28px 22px}h1{font-size:36px;margin:0;background:linear-gradient(90deg,#f3e2b8,var(--gold));-webkit-background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:6px 0 18px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+nav button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+nav button.active{border-color:var(--gold);color:var(--goldl)}
+section{display:none}section.active{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+textarea,input,select{width:100%;background:#0e0e14;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}
+textarea{min-height:180px}button.go{margin-top:12px;background:var(--gold);color:#14141b;border:0;border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer}
+pre{white-space:pre-wrap;word-break:break-word;background:#0e0e14;border:1px solid var(--line);border-radius:8px;padding:12px;min-height:100px;margin:0}
+.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi span{background:#0e0e14;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.fail{color:var(--fail)}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-size:13px}th{color:var(--gold);font-weight:500}
+svg{width:100%;height:160px;background:#0e0e14;border-radius:8px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<h1>Agent Dosimeter Workbench</h1>
+<p class="sub">Offline · loopback only · zero secrets · workspace read-only. Library logic runs inside this process; the page never writes files.</p>
+<div class="kpi" id="meta"></div>
+<nav>
+<button data-tab="dash" class="active">Dashboard</button>
+<button data-tab="history">History</button>
+<button data-tab="score">Score</button>
+<button data-tab="health">Health</button>
+<button data-tab="gates">Gates</button>
+<button data-tab="rsi">RSI</button>
+<button data-tab="weekly">Weekly</button>
+<button data-tab="halflife">Half-life</button>
+<button data-tab="ops">Budget / Shift-left / Usage</button>
+</nav>
+
+<section id="tab-dash" class="active">
+<div class="panel"><button class="go" id="btn-dash">Refresh dashboard</button></div>
+<pre id="out-dash">Load dashboard to see budget, guard, shift-left and usage checks.</pre>
+</section>
+
+<section id="tab-history">
+<div class="panel"><button class="go" id="btn-hist">Load history trend</button>
+<svg id="hist-svg" viewBox="0 0 600 160" preserveAspectRatio="none"></svg>
+</div>
+<pre id="out-hist"></pre>
+</section>
+
+<section id="tab-score">
+<div class="grid">
+<div class="panel">
+<label>Context snapshot JSON</label>
+<textarea id="score-in">{"items":[{"kind":"user","text":"please summarise the open items for me today"},{"kind":"assistant","text":"here is a concise summary of the current open items and next steps"},{"kind":"tool","text":"tool receipt: listed 3 files"},{"kind":"handoff","text":"worker returned partial draft"}]}</textarea>
+<button class="go" id="btn-score">Run score</button>
+</div>
+<pre id="out-score"></pre>
+</div>
+</section>
+
+<section id="tab-health">
+<div class="grid">
+<div class="panel">
+<label>Health sessions JSON</label>
+<textarea id="health-in">{"sessions":[{"session":"s1","mean_reply_len":500,"short_reply_share":0.1,"handoff_user_ratio":2,"tools_per_turn":1.2}]}</textarea>
+<button class="go" id="btn-health">Run health</button>
+</div>
+<pre id="out-health"></pre>
+</div>
+</section>
+
+<section id="tab-gates">
+<div class="grid">
+<div class="panel">
+<label>Gate ledger JSON</label>
+<textarea id="gates-in">{"rules":[{"id":"evidence","gate":"audit","enforcement":"script"}],"turns":[{"id":"t1","claims":[{"text":"file exists","kind":"fact","evidence":{"type":"file","ref":"README.md"}}]}]}</textarea>
+<button class="go" id="btn-gates">Run gates</button>
+</div>
+<pre id="out-gates"></pre>
+</div>
+</section>
+
+<section id="tab-rsi">
+<div class="grid">
+<div class="panel">
+<label>RSI events JSON</label>
+<textarea id="rsi-in">{"events":[{"id":"e1","stations":["output","verdict","attribution","encoding","verification"],"persisted":true,"attribution_correct":true,"layer":"L1"}]}</textarea>
+<button class="go" id="btn-rsi">Run RSI</button>
+</div>
+<pre id="out-rsi"></pre>
+</div>
+</section>
+
+<section id="tab-weekly">
+<div class="grid">
+<div class="panel">
+<label>Weekly metrics JSON</label>
+<textarea id="weekly-in">{"events":[{"surface":"dispatch","opportunities":10,"compliant":8,"rsi":false}],"expected_uploads":5,"received_uploads":5}</textarea>
+<button class="go" id="btn-weekly">Run weekly</button>
+</div>
+<pre id="out-weekly"></pre>
+</div>
+</section>
+
+<section id="tab-halflife">
+<div class="grid">
+<div class="panel">
+<label>Half-life series JSON</label>
+<textarea id="halflife-in">{"series":[{"t_hours":0,"value":80},{"t_hours":2,"value":60},{"t_hours":4,"value":45},{"t_hours":6,"value":34}],"threshold":40}</textarea>
+<button class="go" id="btn-halflife">Fit half-life</button>
+</div>
+<pre id="out-halflife"></pre>
+</div>
+</section>
+
+<section id="tab-ops">
+<div class="panel" style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="go" id="btn-budget">Budget</button>
+<button class="go" id="btn-shift">Shift-left</button>
+<button class="go" id="btn-usage">Usage</button>
+</div>
+<pre id="out-ops"></pre>
+</section>
+</main>
+<script>
+function $(id){return document.getElementById(id);}
+function show(id, data){$(id).textContent = typeof data === "string" ? data : JSON.stringify(data, null, 2);}
+function api(method, path, body){
+  var opts = {method: method, credentials: "omit", headers: {}};
+  if(body !== undefined){
+    opts.headers["Content-Type"] = "application/json";
+    opts.body = typeof body === "string" ? body : JSON.stringify(body);
+  }
+  return fetch(path, opts).then(function(r){
+    return r.text().then(function(t){
+      var j = null;
+      try { j = JSON.parse(t); } catch(e) { j = t; }
+      if(!r.ok){
+        var err = (j && j.error) ? j.error : t;
+        throw new Error(r.status + " " + err);
+      }
+      return j;
+    });
+  });
+}
+document.querySelectorAll("nav button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("nav button").forEach(function(x){x.classList.remove("active");});
+    document.querySelectorAll("section").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    $("tab-" + b.getAttribute("data-tab")).classList.add("active");
+  });
+});
+api("GET","/api/meta").then(function(m){
+  var meta = $("meta");
+  meta.textContent = "";
+  [["v" + m.version], ["root " + m.root], ["read-only " + m.read_only]].forEach(function(t){
+    var s = document.createElement("span");
+    s.textContent = t[0];
+    meta.appendChild(s);
+  });
+}).catch(function(e){ $("meta").textContent = String(e); });
+
+$("btn-dash").onclick = function(){ api("GET","/api/dashboard").then(function(d){ show("out-dash", d); }).catch(function(e){ show("out-dash", String(e)); }); };
+$("btn-hist").onclick = function(){
+  api("GET","/api/history").then(function(h){
+    show("out-hist", h);
+    var lines = h.lines || [];
+    var pts = lines.map(function(l,i){ return {x:i, y: (l.diff_count != null ? l.diff_count : 0)}; });
+    var svg = $("hist-svg");
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    if(!pts.length){ return; }
+    var max = Math.max.apply(null, pts.map(function(p){return p.y;})) || 1;
+    var w = 600, ht = 160, pad = 10;
+    var d = pts.map(function(p,i){
+      var x = pad + (w - 2*pad) * (i / Math.max(pts.length - 1, 1));
+      var y = ht - pad - (ht - 2*pad) * (p.y / max);
+      return x + "," + y;
+    }).join(" ");
+    var ns = "http:" + "//www.w3.org/2000/svg";
+    var poly = document.createElementNS(ns,"polyline");
+    poly.setAttribute("fill","none");
+    poly.setAttribute("stroke","#d4af6a");
+    poly.setAttribute("stroke-width","2");
+    poly.setAttribute("points", d);
+    svg.appendChild(poly);
+  }).catch(function(e){ show("out-hist", String(e)); });
+};
+function runJson(btnId, path, inputId, outId){
+  $(btnId).onclick = function(){
+    var raw = $(inputId).value;
+    api("POST", path, raw).then(function(d){ show(outId, d); }).catch(function(e){ show(outId, String(e)); });
+  };
+}
+runJson("btn-score","/api/score","score-in","out-score");
+runJson("btn-health","/api/health","health-in","out-health");
+runJson("btn-gates","/api/gates","gates-in","out-gates");
+runJson("btn-rsi","/api/rsi","rsi-in","out-rsi");
+runJson("btn-weekly","/api/weekly","weekly-in","out-weekly");
+runJson("btn-halflife","/api/halflife","halflife-in","out-halflife");
+$("btn-budget").onclick = function(){ api("GET","/api/budget").then(function(d){ show("out-ops", d); }).catch(function(e){ show("out-ops", String(e)); }); };
+$("btn-shift").onclick = function(){ api("GET","/api/shift-left").then(function(d){ show("out-ops", d); }).catch(function(e){ show("out-ops", String(e)); }); };
+$("btn-usage").onclick = function(){ api("GET","/api/usage").then(function(d){ show("out-ops", d); }).catch(function(e){ show("out-ops", String(e)); }); };
+</script>
+</body>
+</html>

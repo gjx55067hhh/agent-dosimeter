@@ -1,0 +1,24 @@
+$ cargo fmt --check
+exit=0
+$ cargo clippy --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+$ cargo test
+     Running unittests src/lib.rs (target/debug/deps/agent_dosimeter-b71c6448e1e36f5d)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (target/debug/deps/agent_dosimeter-96b04807864dc308)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/adversarial.rs (target/debug/deps/adversarial-f5f27b4df0807f44)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.20s
+     Running tests/cli.rs (target/debug/deps/cli-054ef6c8d89458e8)
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+     Running tests/inject_budget.rs (target/debug/deps/inject_budget-e022d694c2393bd5)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+     Running tests/loops.rs (target/debug/deps/loops-da071bc466366a3b)
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/metrics.rs (target/debug/deps/metrics-cb6c02794b75e584)
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/skills.rs (target/debug/deps/skills-4b78e6911c54558c)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/usage.rs (target/debug/deps/usage-518024fffdda3867)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

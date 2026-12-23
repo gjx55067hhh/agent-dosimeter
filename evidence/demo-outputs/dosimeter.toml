@@ -1,0 +1,122 @@
+key_skills = [
+    "model-catalog",
+    "visual-inspection",
+    "deploy-runbook",
+    "verify-deploy",
+    "efficient-dev-flow",
+    "image-production-director",
+    "computer-use-director",
+    "worker-dispatch",
+    "self-harness",
+    "browser-use",
+    "agent-desktop",
+]
+nightly_injection = [
+    "AGENTS.md",
+    "SOUL.md",
+    "TOOLS.md",
+    "IDENTITY.md",
+    "USER.md",
+    "MEMORY.md",
+    "memory/people/INDEX.md",
+    "memory/groups/INDEX.md",
+    "dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md",
+]
+
+[paths]
+ledger = "metrics/dispatch-ledger.jsonl"
+skill_reads_export = "metrics/skill-true-read-export.json"
+skills_dir = "skills"
+rsi_inbox = "metrics/rsi-inbox"
+drift_register = "metrics/drift-register.jsonl"
+expiry_queue = "queues/expiry.md"
+topics_dir = "memory/topics"
+history = "metrics/dosimeter-history.jsonl"
+spawn_export = "metrics/spawn-export.json"
+pool_manifest = "metrics/pool-manifest.json"
+output_gate_log = "metrics/output-gate.jsonl"
+failure_ledger = "metrics/failure-ledger.json"
+memory_file = "MEMORY.md"
+state_dir = ".dosimeter"
+
+[thresholds]
+total_budget_bytes = 107520
+nightly_injection_budget_bytes = 85000
+inject_margin_bytes = 512
+dose_warn = 5
+dose_renew = 8
+dose_marker = "编排轮"
+silence_minutes = 60.0
+export_stale_days = 8.0
+rsi_recent_days = 7.0
+stale_topic_days = 14
+expiry_soon_days = 3
+manifest_stale_hours = 48.0
+naive_utc_offset_minutes = 0
+short_ack_rate_max = 0.15
+median_len_min = 80.0
+non_subagent_pass_pct = 50.0
+
+[[slots]]
+name = "AGENTS"
+path = "AGENTS.md"
+budget_bytes = 18432
+sink_kind = "Bullet"
+
+[[slots]]
+name = "SOUL"
+path = "SOUL.md"
+budget_bytes = 2560
+sink_kind = "Bullet"
+
+[[slots]]
+name = "TOOLS"
+path = "TOOLS.md"
+budget_bytes = 6144
+sink_kind = "Bullet"
+
+[[slots]]
+name = "IDENTITY"
+path = "IDENTITY.md"
+budget_bytes = 1536
+sink_kind = "Bullet"
+
+[[slots]]
+name = "USER"
+path = "USER.md"
+budget_bytes = 4096
+sink_kind = "Bullet"
+
+[[slots]]
+name = "MEMORY"
+path = "MEMORY.md"
+budget_bytes = 35840
+sink_archive = "memory/topics"
+sink_kind = "Bullet"
+
+[[slots]]
+name = "PROACTIVE"
+path = "PROACTIVE_PREFERENCES.md"
+budget_bytes = 10240
+sink_kind = "Bullet"
+
+[[slots]]
+name = "people"
+path = "memory/people/INDEX.md"
+budget_bytes = 8192
+sink_kind = "Bullet"
+
+[[slots]]
+name = "groups"
+path = "memory/groups/INDEX.md"
+budget_bytes = 3072
+sink_kind = "Bullet"
+
+[[slots]]
+name = "ALIGNMENT"
+path = "dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md"
+budget_bytes = 12288
+sink_archive = "dreams/alignment/topics"
+sink_kind = "Para"
+
+[wip]

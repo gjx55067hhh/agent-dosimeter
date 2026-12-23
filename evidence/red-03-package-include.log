@@ -1,0 +1,2 @@
+thread 'cargo_include_lists_demo_outputs_spec_changelog_and_assets' panicked at tests/package_include.rs:52:9:
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

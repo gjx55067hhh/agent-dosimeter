@@ -1,0 +1,151 @@
+$ agent-dosimeter --root <demo> budget
+ok       AGENTS           24 / 18432 B
+ok       SOUL             22 / 2560 B
+ok       TOOLS            23 / 6144 B
+ok       IDENTITY         26 / 1536 B
+ok       USER             22 / 4096 B
+over     MEMORY        45650 / 35840 B
+ok       PROACTIVE        27 / 10240 B
+ok       people           24 / 8192 B
+ok       groups           24 / 3072 B
+ok       ALIGNMENT     12034 / 12288 B
+FAIL total=57876B budget=107520B MEMORY=45650B>35840B
+[exit 2]
+
+$ agent-dosimeter --root <demo> inject --check --today 2026-12-22
+OVER           MEMORY     bytes=45650 budget=35840 projected=23201 sink=1
+OK             ALIGNMENT  bytes=12034 budget=12288
+[exit 2]
+
+$ agent-dosimeter --root <demo> dose inputs/open-items.md
+bytes=15843 lines=41 hash_generations=40 orchestration_entries=40 dose_score=22 verdict=ProposeRenewal
+[exit 2]
+
+$ agent-dosimeter --root <demo> score inputs/context-clean.json
+session=clean-demo score=95 band=Clean window_chars=12870 live_chars=12870
+  occupancy                value=12870.0000   points=20.00/20
+  signal_share             value=1.0000       points=25.00/25
+  process_noise            value=0.0000       points=20.00/20
+  tool_share               value=0.0000       points=15.00/15
+  short_ack_rate           value=0.0000       points=10.00/10
+  exact_duplicate_share    value=0.9667       points=0.00/5
+  compactions              value=0.0000       points=5.00/5
+[exit 0]
+
+$ agent-dosimeter --root <demo> score inputs/context-noisy.json
+session=noisy-demo score=42 band=DefensiveRisk window_chars=12560 live_chars=35566
+  occupancy                value=35566.0000   points=20.00/20
+  signal_share             value=0.0000       points=0.00/25
+  process_noise            value=0.0279       points=20.00/20
+  tool_share               value=0.9554       points=0.00/15
+  short_ack_rate           value=1.0000       points=0.00/10
+  exact_duplicate_share    value=0.9397       points=0.00/5
+  compactions              value=120.0000     points=2.02/5
+[exit 0]
+
+$ agent-dosimeter --root <demo> health inputs/health.json
+main-demo        Watch          handoff/user ratio 78.7 > 10 (handoff pressure)
+lane-b-demo      DefensiveRisk  mean 328 < 400 and short share 44.8% > 35% and handoff/user ratio 29.1 > 10; handoff/user ratio 29.1 > 10 (handoff pressure)
+lane-c-demo      DefensiveRisk  mean reply length 111 < 250; mean 111 < 400 and short share 78.6% > 35% and handoff/user ratio 93.3 > 10; handoff/user ratio 93.3 > 10 (handoff pressure)
+[exit 2]
+
+$ agent-dosimeter --root <demo> reply-quality --export inputs/replies.json
+sample=4 short_ack=3 short_ack_rate=0.75 median_len=2 mean_len=22.5 verdict=FAIL: short-ack rate 0.75 > 0.15; median length 2 < 80
+[exit 2]
+
+$ agent-dosimeter --root <demo> skill-reads
+[FAIL] skill true-read: total=12 zero=2 key_zero=["visual-inspection"]
+zero-read: demo-domain, visual-inspection
+[exit 2]
+
+$ agent-dosimeter --root <demo> usage
+PASS items=5 recent_non_subagent=4/5 (80%) pools={"browser": 1, "subagent": 1, "worker": 3} inflight=3 cycle_median_min=55
+  inflight d1 [worker] age_min=300 前端页面验收
+  inflight d2 [subagent] age_min=20 爬虫抓网页
+  inflight d3 [browser] age_min=5 browser check
+[exit 0]
+
+$ agent-dosimeter --root <demo> shift-left
+[FAIL] ledger_silence: open=3 silent=1 without_timestamp=0 window=60min ["d1"]
+[FAIL] output_gate_unresolved: entries=2 unresolved_fail=1 malformed=0
+[FAIL] failure_ledger_consistency: C1: count 2 != instances 1
+[FAIL] injection_budget_slots: total=57876B MEMORY=45650B>35840B
+[PASS] rsi_inbox_recent: recent=1 ["week.md"]
+[FAIL] ledger_open_pool_model: open=3 missing_pool_model=1
+[FAIL] spawn_reconciliation: spawns=2 naked_or_unknown=1
+[FAIL] skill_true_read: total=12 zero=2 key_zero=["visual-inspection"]
+[FAIL] pool_manifest: night: work assigned to idle pool; night: model placeholder
+SHIFT-LEFT FAIL ledger_silence,output_gate_unresolved,failure_ledger_consistency,injection_budget_slots,ledger_open_pool_model,spawn_reconciliation,skill_true_read,pool_manifest
+[exit 2]
+
+$ agent-dosimeter --root <demo> nightly --today 2026-12-22
+nightly 2026-12-22 diffs 7 (prev None) high 5 low 2 fixed 0
+HIGH inject_guard MEMORY 45650B vs budget 35840B (over)
+HIGH quota expiring soon, consume first: beta-api 12-25
+HIGH drift not closed: stale-route (report only)
+HIGH ledger silence: open=3 silent=1 without_timestamp=0 window=60min ["d1"]
+HIGH memory pointer broken: ~/memory/topics/gone.md (report only)
+LOW  expired quota still queued: alpha-api 12-01 (low risk, --fix removes)
+LOW  key skills with zero true reads: visual-inspection
+[exit 2]
+
+$ agent-dosimeter --root <demo> gates inputs/gates.json
+FAIL turn=t1 gate=audit rule=evidence_pointer claim without file/reading/link evidence -> unaudited: disk has 100G
+FAIL turn=t1 gate=knowledge rule=verdict_line last line is not a canonical verdict: "looks fine"
+FAIL turn=t1 gate=intent rule=announce_equals_start announced but not started in the same turn: ["deploy"]
+unenforced (prose-only) rules: facts-first
+GATES FAIL turns=2 violations=3
+[exit 2]
+
+$ agent-dosimeter --root <demo> rsi inputs/rsi.jsonl --today 2026-12-22
+events=3 complete_loops=1 persisted_rate=0.6667 correct_layer_rate=0.6667 growth=0.4445 recurrences=1 repeated_instructions=1
+  class C3 instances=2 last_seen=2026-12-02 quiet=20d closable=false
+  class C5 instances=1 last_seen=2026-12-03 quiet=19d closable=false
+[exit 2]
+
+$ agent-dosimeter --root <demo> weekly inputs/weekly.json
+dispatch     opp=10 compliance=Some(0.1) rsi=2 causes=1 closure=Some(0.5) delta=Some(-0.2) sample_ok=true
+routing      opp=8 compliance=Some(0.875) rsi=0 causes=0 closure=None delta=None sample_ok=true
+data_completeness=Some(0.8) unreviewed=[]
+[exit 0]
+
+$ agent-dosimeter --root <demo> halflife inputs/halflife.json
+n=12 trend=decaying half_life_hours=Some(7.334472751143337) doubling_hours=None r2=0.9963 hours_to_threshold=None
+[exit 0]
+
+$ agent-dosimeter --root <demo> inject --fix --today 2026-12-22
+FIXED          MEMORY     bytes=45650 budget=35840 projected=23201 sink=1 ->23201B
+OK             ALIGNMENT  bytes=12034 budget=12288
+[exit 0]
+
+$ agent-dosimeter --root <demo> budget
+ok       AGENTS           24 / 18432 B
+ok       SOUL             22 / 2560 B
+ok       TOOLS            23 / 6144 B
+ok       IDENTITY         26 / 1536 B
+ok       USER             22 / 4096 B
+ok       MEMORY        23201 / 35840 B
+ok       PROACTIVE        27 / 10240 B
+ok       people           24 / 8192 B
+ok       groups           24 / 3072 B
+ok       ALIGNMENT     12034 / 12288 B
+PASS total=35427B budget=107520B 
+[exit 0]
+
+$ agent-dosimeter --root <demo> dashboard --html report.html --today 2026-12-22
+PASS     budget: total=35427B problems=[]
+PASS     inject_guard: MEMORY=ok ALIGNMENT=ok
+FAIL     shift_left/ledger_silence: open=3 silent=1 without_timestamp=0 window=60min ["d1"]
+FAIL     shift_left/output_gate_unresolved: entries=2 unresolved_fail=1 malformed=0
+FAIL     shift_left/failure_ledger_consistency: C1: count 2 != instances 1
+PASS     shift_left/injection_budget_slots: total=35427B all slots in budget
+PASS     shift_left/rsi_inbox_recent: recent=1 ["week.md"]
+FAIL     shift_left/ledger_open_pool_model: open=3 missing_pool_model=1
+FAIL     shift_left/spawn_reconciliation: spawns=2 naked_or_unknown=1
+FAIL     shift_left/skill_true_read: total=12 zero=2 key_zero=["visual-inspection"]
+FAIL     shift_left/pool_manifest: night: work assigned to idle pool; night: model placeholder
+PASS     usage: items=5 non_subagent=80% inflight=3
+summary {"FAIL": 7, "PASS": 5, "SKIPPED": 0, "WARN": 0}; slim candidates 0 {}
+wrote evidence/demo-outputs/report.html
+[exit 2]
+

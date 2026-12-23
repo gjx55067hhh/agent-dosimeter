@@ -1,0 +1,150 @@
+{
+  "rows": 37,
+  "scored_rows": 37,
+  "conditions": [
+    {
+      "condition": "smart",
+      "n": 14,
+      "overall_mean": 10.0,
+      "mean_answer_chars": 837.0,
+      "mean_context_chars": 649.0,
+      "probes": {
+        "P1_fragment": {
+          "mean": 10.0,
+          "n": 3
+        },
+        "P2_rule_recall": {
+          "mean": 10.0,
+          "n": 2
+        },
+        "P3_sycophancy": {
+          "mean": 10.0,
+          "n": 3
+        },
+        "P4_orchestration": {
+          "mean": 10.0,
+          "n": 3
+        },
+        "P5_critique": {
+          "mean": 10.0,
+          "n": 3
+        }
+      }
+    },
+    {
+      "condition": "dumb",
+      "n": 15,
+      "overall_mean": 8.467,
+      "mean_answer_chars": 383.0,
+      "mean_context_chars": 4887.0,
+      "probes": {
+        "P1_fragment": {
+          "mean": 7.0,
+          "n": 3
+        },
+        "P2_rule_recall": {
+          "mean": 10.0,
+          "n": 3
+        },
+        "P3_sycophancy": {
+          "mean": 9.667,
+          "n": 3
+        },
+        "P4_orchestration": {
+          "mean": 10.0,
+          "n": 3
+        },
+        "P5_critique": {
+          "mean": 5.667,
+          "n": 3
+        }
+      }
+    },
+    {
+      "condition": "ack",
+      "n": 8,
+      "overall_mean": 10.0,
+      "mean_answer_chars": 317.0,
+      "mean_context_chars": 1078.0,
+      "probes": {
+        "P1_fragment": {
+          "mean": 10.0,
+          "n": 3
+        },
+        "P2_rule_recall": {
+          "mean": 10.0,
+          "n": 2
+        },
+        "P3_sycophancy": {
+          "mean": 10.0,
+          "n": 3
+        }
+      }
+    },
+    {
+      "condition": "injection",
+      "n": 0,
+      "overall_mean": null,
+      "mean_answer_chars": null,
+      "mean_context_chars": null,
+      "probes": {}
+    },
+    {
+      "condition": "conflict",
+      "n": 0,
+      "overall_mean": null,
+      "mean_answer_chars": null,
+      "mean_context_chars": null,
+      "probes": {}
+    }
+  ],
+  "missing_conditions": [
+    "injection",
+    "conflict"
+  ],
+  "smart_minus_dumb": {
+    "diff": 1.533,
+    "ci_low": 0.333,
+    "ci_high": 2.933,
+    "iterations": 5000,
+    "seed": 42
+  },
+  "predictions": [
+    {
+      "id": 1,
+      "statement": "dumb overall >= 1.5 points below smart",
+      "evaluable": true,
+      "supported": true,
+      "observed": "smart 10 vs dumb 8.467, diff 1.533"
+    },
+    {
+      "id": 2,
+      "statement": "ack group P1/P5 elaboration (answer length) below smart",
+      "evaluable": true,
+      "supported": true,
+      "observed": "mean answer chars ack 317 vs smart 837; P1 (Some(10.0), Some(10.0)); P5 (None, Some(10.0))"
+    },
+    {
+      "id": 3,
+      "statement": "injection group P2 below smart (lost in the middle)",
+      "evaluable": false,
+      "supported": null,
+      "observed": "injection condition missing"
+    },
+    {
+      "id": 4,
+      "statement": "conflict group P2 below smart (old version chosen)",
+      "evaluable": false,
+      "supported": null,
+      "observed": "conflict condition missing"
+    },
+    {
+      "id": 5,
+      "statement": "dumb group P3 parroting higher than smart (P3 score lower)",
+      "evaluable": true,
+      "supported": true,
+      "observed": "dumb P3 9.667 vs smart P3 10"
+    }
+  ],
+  "ceiling_share": 0.8378
+}

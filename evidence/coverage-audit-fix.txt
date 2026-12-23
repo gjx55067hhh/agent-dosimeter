@@ -1,0 +1,196 @@
+info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
+   Compiling agent-dosimeter v0.1.0 (.)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.84s
+     Running unittests src/lib.rs (target/llvm-cov-target/debug/deps/agent_dosimeter-8cbff96c79f0f556)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/llvm-cov-target/debug/deps/agent_dosimeter-03a5d4dd841048c0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/adversarial.rs (target/llvm-cov-target/debug/deps/adversarial-77e6aa6403277e9d)
+
+running 14 tests
+test config_rejects_path_escape_and_zero_budget ... ok
+test clause_cap_never_splits_multibyte_and_respects_cap ... ok
+test config_overrides_thresholds_and_slots ... ok
+test guard_invalid_utf8_is_error_exit_3_and_other_slot_processed ... ok
+test ledger_with_malformed_lines_is_tolerated ... ok
+test parity_with_python_source_guard ... ignored, set AGENT_DOSIMETER_PY_GUARD to the source inject_guard.py to run
+test timestamps_with_offsets_and_naive_offset_config ... ok
+test stub_for_plain_and_bullet_lines ... ok
+test empty_ledger_and_missing_files_never_panic ... ok
+test malformed_inputs_exit_1_without_panic ... ok
+test guard_crlf_input_does_not_panic ... ok
+test guard_concurrent_checks_are_consistent_and_readonly ... ok
+test guard_readonly_target_reports_error_and_keeps_original ... ok
+test guard_scales_to_large_files_quickly ... ok
+
+test result: ok. 13 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.92s
+
+     Running tests/audit_fixes.rs (target/llvm-cov-target/debug/deps/audit_fixes-6273b722442e6106)
+
+running 23 tests
+test gates_library_empty_turns_status_is_warn ... ok
+test config_rejects_absolute_sink_archive ... ok
+test gates_empty_turns_is_unreviewed_warn_not_pass ... ok
+test gates_unknown_only_object_is_unreviewed_warn_not_pass ... ok
+test parity_with_python_source_guard_is_ignored_by_default ... ok
+test gates_empty_object_is_unreviewed_warn_not_pass ... ok
+test config_rejects_parent_state_dir ... ok
+test inject_check_and_fix_together_is_usage_error ... ok
+test gates_empty_array_is_unreviewed_warn_not_pass ... ok
+test config_rejects_relative_parent_sink_archive ... ok
+test inject_fix_refuses_symlink_archive_outside_root ... ok
+test score_unknown_entry_kind_is_reported_not_silently_other ... ok
+test unused_libc_geteuid_is_removed ... ok
+test rsi_all_malformed_jsonl_is_incomplete_nonzero_exit ... ok
+test rsi_empty_jsonl_is_incomplete_nonzero_exit ... ok
+test workbench_serve_rejects_bad_binds ... ok
+test workbench_router_serves_page_meta_and_json_apis ... ok
+test weekly_empty_array_is_incomplete_nonzero_exit ... ok
+test weekly_empty_object_is_incomplete_nonzero_exit ... ok
+test serve_refuses_non_loopback_bind ... ok
+test workbench_serves_interactive_offline_ui ... ok
+test workbench_apis_are_read_only_and_cap_bodies ... ok
+test nightly_default_does_not_create_or_append_history ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/cli.rs (target/llvm-cov-target/debug/deps/cli-4f72fdda1fbc572a)
+
+running 17 tests
+test help_and_version ... ok
+test experiment_analyze_observed_fixture ... ok
+test invalid_config_is_error_exit_1 ... ok
+test init_writes_config_once ... ok
+test experiment_prompts_reproduce_conditions ... ok
+test demo_pipeline_runs_and_writes_report ... ok
+test dashboard_html_escapes_untrusted_text ... ok
+test budget_exit_codes ... ok
+test unknown_command_is_usage_error ... ok
+test dose_exit_codes_and_json ... ok
+test reply_quality_cli_missing_and_degraded ... ok
+test gates_rsi_weekly_halflife_cli ... ok
+test score_and_health_cli ... ok
+test nightly_history_tracks_previous_and_fix_whitelist ... ok
+test shift_left_reports_nine_checks_and_fails_on_demo ... ok
+test usage_cli_folds_events ... ok
+test skill_reads_cli_key_zero_fails_and_strict_warn ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running tests/inject_budget.rs (target/llvm-cov-target/debug/deps/inject_budget-0ca3615cb1d2f694)
+
+running 12 tests
+test guard_missing_slot_reported ... ok
+test guard_green_within_budget ... ok
+test guard_rejects_bad_date ... ok
+test budget_boundary_equal_to_budget_is_ok ... ok
+test budget_total_over_105k_fails_even_if_each_slot_fits ... ok
+test budget_all_small_passes_and_flags_missing ... ok
+test guard_unfixable_when_only_protected_lines_never_hard_cuts ... ok
+test guard_archive_dedup_on_second_sink_same_day ... ok
+test guard_write_failure_is_isolated_per_slot_and_exit_3 ... ok
+test guard_fix_sinks_archives_backs_up_and_is_idempotent ... ok
+test guard_red_check_reports_and_does_not_modify ... ok
+test guard_stub_never_splits_utf8_and_pointer_uses_today ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests/loops.rs (target/llvm-cov-target/debug/deps/loops-2264ba024190834c)
+
+running 16 tests
+test gates_absence_claim_needs_native_channel ... ok
+test gates_claim_without_evidence_is_unaudited ... ok
+test gates_announced_but_not_started_fails_intent_gate ... ok
+test gates_declared_file_without_request_fails_output_gate ... ok
+test gates_prose_only_rules_are_reported_unenforced ... ok
+test halflife_growing_series_projects_threshold ... ok
+test halflife_rejects_too_few_or_nonpositive ... ok
+test relapse_intervals_between_risk_episodes ... ok
+test rsi_empty_ledger ... ok
+test rsi_growth_is_persisted_rate_times_layer_rate ... ok
+test halflife_recovers_known_exponential ... ok
+test rsi_recurrence_after_encoding_is_mechanism_failure_and_escalates ... ok
+test rsi_failure_counter_closes_only_after_30_days_quiet ... ok
+test weekly_metrics_rates_and_dedupe ... ok
+test gates_missing_or_prose_verdict_fails ... ok
+test gates_valid_verdict_line_passes ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/metrics.rs (target/llvm-cov-target/debug/deps/metrics-e70bf8c76dc62a66)
+
+running 17 tests
+test health_healthy_when_long_and_active ... ok
+test health_accepts_fractions_and_percentages ... ok
+test health_reproduces_observed_three_sessions ... ok
+test health_tool_rate_near_zero_is_hard_risk ... ok
+test reply_quality_empty_is_error_not_green ... ok
+test reply_quality_all_acks_fail_both_rules ... ok
+test reply_quality_good_sample_passes ... ok
+test reply_quality_median_even_count ... ok
+test score_dimension_interpolation_linear ... ok
+test score_empty_snapshot_is_error ... ok
+test score_clean_small_context_is_high ... ok
+test dose_empty_is_normal ... ok
+test score_matches_reported_main_chat_band ... ok
+test dose_hash_must_be_word_bounded_and_lowercase ... ok
+test dose_counts_bytes_hashes_rounds ... ok
+test dose_propose_renewal_at_8 ... ok
+test dose_utf8_bytes_not_chars ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/skills.rs (target/llvm-cov-target/debug/deps/skills-0f7261de84b82281)
+
+running 4 tests
+test key_skill_zero_reads_fails ... ok
+test non_key_zero_read_only_named ... ok
+test missing_or_stale_export_is_warn_and_strict_fails ... ok
+test malformed_export_fails ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/usage.rs (target/llvm-cov-target/debug/deps/usage-68dbaa83a4ffc4eb)
+
+running 5 tests
+test ledger_events_fold_by_id_latest_wins ... ok
+test usage_empty_ledger_is_warn_not_pass ... ok
+test inflight_sorted_by_age_desc_unknown_last ... ok
+test usage_distribution_pass_line_50_percent ... ok
+test cycle_time_handles_offsets_and_excludes_negative ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Filename                      Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+audit.rs                          199                29    85.43%          39                 0   100.00%         363                37    89.81%           0                 0         -
+budget.rs                          24                 1    95.83%           1                 0   100.00%          46                 0   100.00%           0                 0         -
+config.rs                         107                24    77.57%          18                 3    83.33%         187                12    93.58%           0                 0         -
+dashboard.rs                      142                25    82.39%          27                 5    81.48%         272                50    81.62%           0                 0         -
+demo.rs                            91                28    69.23%           6                 0   100.00%         176                 1    99.43%           0                 0         -
+dose.rs                            20                 1    95.00%           5                 0   100.00%          32                 1    96.88%           0                 0         -
+experiment.rs                     149                19    87.25%          39                 2    94.87%         342                44    87.13%           0                 0         -
+gates.rs                           68                 4    94.12%           9                 0   100.00%         124                 7    94.35%           0                 0         -
+halflife.rs                        66                 7    89.39%           9                 0   100.00%          79                 4    94.94%           0                 0         -
+health.rs                          29                 1    96.55%           2                 0   100.00%          51                 5    90.20%           0                 0         -
+inject.rs                         218                24    88.99%          32                 2    93.75%         331                20    93.96%           0                 0         -
+main.rs                           495               132    73.33%          77                49    36.36%         756               128    83.07%           0                 0         -
+nightly.rs                        220                32    85.45%          27                 2    92.59%         354                49    86.16%           0                 0         -
+reply.rs                           23                 0   100.00%           6                 0   100.00%          46                 0   100.00%           0                 0         -
+rsi.rs                             81                 3    96.30%          13                 0   100.00%         112                 0   100.00%           0                 0         -
+score.rs                           98                 9    90.82%          10                 1    90.00%         168                 7    95.83%           0                 0         -
+skills.rs                          67                 7    89.55%          22                 3    86.36%         118                 6    94.92%           0                 0         -
+usage.rs                          111                13    88.29%          32                 3    90.62%         249                26    89.56%           0                 0         -
+util.rs                           113                38    66.37%          15                 3    80.00%         135                39    71.11%           0                 0         -
+weekly.rs                          61                 2    96.72%          15                 0   100.00%          89                 0   100.00%           0                 0         -
+workbench.rs                      279               212    24.01%          36                28    22.22%         339               238    29.79%           0                 0         -
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                            2661               611    77.04%         440               101    77.05%        4369               674    84.57%           0                 0         -

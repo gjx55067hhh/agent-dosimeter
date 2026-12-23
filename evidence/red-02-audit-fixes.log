@@ -1,0 +1,347 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running tests/audit_fixes.rs (target/debug/deps/audit_fixes-4408e76005d0c433)
+
+running 21 tests
+test config_rejects_absolute_sink_archive ... FAILED
+test config_rejects_parent_state_dir ... FAILED
+test gates_empty_array_is_unreviewed_warn_not_pass ... FAILED
+test gates_library_empty_turns_status_is_warn ... FAILED
+test gates_empty_turns_is_unreviewed_warn_not_pass ... FAILED
+test gates_empty_object_is_unreviewed_warn_not_pass ... FAILED
+test inject_check_and_fix_together_is_usage_error ... FAILED
+test gates_unknown_only_object_is_unreviewed_warn_not_pass ... FAILED
+test parity_with_python_source_guard_is_ignored_by_default ... FAILED
+test config_rejects_relative_parent_sink_archive ... FAILED
+test rsi_all_malformed_jsonl_is_incomplete_nonzero_exit ... FAILED
+test score_unknown_entry_kind_is_reported_not_silently_other ... FAILED
+test rsi_empty_jsonl_is_incomplete_nonzero_exit ... FAILED
+test serve_refuses_non_loopback_bind ... FAILED
+test unused_libc_geteuid_is_removed ... FAILED
+test weekly_empty_array_is_incomplete_nonzero_exit ... FAILED
+test inject_fix_refuses_symlink_archive_outside_root ... FAILED
+test weekly_empty_object_is_incomplete_nonzero_exit ... FAILED
+test workbench_apis_are_read_only_and_cap_bodies ... FAILED
+test nightly_default_does_not_create_or_append_history ... FAILED
+test workbench_serves_interactive_offline_ui ... FAILED
+
+failures:
+
+---- config_rejects_absolute_sink_archive stdout ----
+
+thread 'config_rejects_absolute_sink_archive' panicked at tests/audit_fixes.rs:248:10:
+Unexpected success
+command=`"./target/debug/agent-dosimeter" "--root" "/tmp/.tmpNV8s3e" "budget"`
+code=0
+stdout=```
+ok       MEMORY            4 / 20000 B
+PASS total=4B budget=107520B 
+```
+
+stderr=""
+
+
+---- config_rejects_parent_state_dir stdout ----
+
+thread 'config_rejects_parent_state_dir' panicked at tests/audit_fixes.rs:277:10:
+Unexpected success
+command=`"./target/debug/agent-dosimeter" "--root" "/tmp/.tmpesSjb0" "budget"`
+code=0
+stdout=```
+ok       MEMORY            4 / 20000 B
+PASS total=4B budget=107520B 
+```
+
+stderr=""
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- gates_empty_array_is_unreviewed_warn_not_pass stdout ----
+
+thread 'gates_empty_array_is_unreviewed_warn_not_pass' panicked at tests/audit_fixes.rs:54:10:
+Unexpected success
+command=`"./target/debug/agent-dosimeter" "--root" "/tmp/.tmpAPoEpQ" "--json" "gates" "/tmp/.tmpAPoEpQ/g.json"`
+code=0
+stdout=```
+{
+  \"status\": \"PASS\",
+  \"turns\": 0,
+  \"violations\": [],
+  \"unenforced_rules\": [],
+  \"by_gate\": {
+    \"audit\": 0,
+    \"intent\": 0,
+    \"knowledge\": 0,
+    \"output\": 0
+  }
+}
+```
+
+stderr=""
+
+
+---- gates_library_empty_turns_status_is_warn stdout ----
+
+thread 'gates_library_empty_turns_status_is_warn' panicked at tests/audit_fixes.rs:95:5:
+assertion `left == right` failed: GateReport { status: "PASS", turns: 0, violations: [], unenforced_rules: [], by_gate: {"audit": 0, "intent": 0, "knowledge": 0, "output": 0} }
+  left: "PASS"
+ right: "WARN"
+
+---- gates_empty_turns_is_unreviewed_warn_not_pass stdout ----
+
+thread 'gates_empty_turns_is_unreviewed_warn_not_pass' panicked at tests/audit_fixes.rs:86:10:
+Unexpected success
+command=`"./target/debug/agent-dosimeter" "--root" "/tmp/.tmpuncujc" "--json" "gates" "/tmp/.tmpuncujc/g.json"`
+code=0
+stdout=```
+{
+  \"status\": \"PASS\",
+  \"turns\": 0,
+  \"violations\": [],
+  \"unenforced_rules\": [],
+  \"by_gate\": {
+    \"audit\": 0,
+    \"intent\": 0,
+    \"knowledge\": 0,
+    \"output\": 0
+  }
+}
+```
+
+stderr=""
+
+
+---- gates_empty_object_is_unreviewed_warn_not_pass stdout ----
+
+thread 'gates_empty_object_is_unreviewed_warn_not_pass' panicked at tests/audit_fixes.rs:40:10:
+Unexpected success
+command=`"./target/debug/agent-dosimeter" "--root" "/tmp/.tmpiIDhRv" "--json" "gates" "/tmp/.tmpiIDhRv/g.json"`
+code=0
+stdout=```
+{
+  \"status\": \"PASS\",
+  \"turns\": 0,
+  \"violations\": [],
+  \"unenforced_rules\": [],
+  \"by_gate\": {
+    \"audit\": 0,
+    \"intent\": 0,
+    \"knowledge\": 0,
+    \"output\": 0
+  }
+}
+```
+
+stderr=""
+
+
+---- inject_check_and_fix_together_is_usage_error stdout ----
+
+thread 'inject_check_and_fix_together_is_usage_error' panicked at tests/audit_fixes.rs:553:10:
+Unexpected success
+command=`"./target/debug/agent-dosimeter" "--root" "./evidence/demo-outputs" "inject" "--check" "--fix"`
+code=0
+stdout=```
+OK             MEMORY     bytes=23201 budget=35840
+OK             ALIGNMENT  bytes=12034 budget=12288
+```
+
+stderr=""
+
+
+---- gates_unknown_only_object_is_unreviewed_warn_not_pass stdout ----
+
+thread 'gates_unknown_only_object_is_unreviewed_warn_not_pass' panicked at tests/audit_fixes.rs:72:10:
+Unexpected success
+command=`"./target/debug/agent-dosimeter" "--root" "/tmp/.tmpaeCyT1" "--json" "gates" "/tmp/.tmpaeCyT1/g.json"`
+code=0
+stdout=```
+{
+  \"status\": \"PASS\",
+  \"turns\": 0,
+  \"violations\": [],
+  \"unenforced_rules\": [],
+  \"by_gate\": {
+    \"audit\": 0,
+    \"intent\": 0,
+    \"knowledge\": 0,
+    \"output\": 0
+  }
+}
+```
+
+stderr=""
+
+
+---- parity_with_python_source_guard_is_ignored_by_default stdout ----
+
+thread 'parity_with_python_source_guard_is_ignored_by_default' panicked at tests/audit_fixes.rs:186:5:
+parity_with_python_source_guard must be #[ignore] so a skip does not count as passed
+
+---- config_rejects_relative_parent_sink_archive stdout ----
+
+thread 'config_rejects_relative_parent_sink_archive' panicked at tests/audit_fixes.rs:223:10:
+Unexpected stderr, failed (var.contains(relative) || var.contains(inside))
+├── var as str: 
+├── var.contains(relative)
+│   └── var: 
+└── var.contains(inside)
+    └── var: 
+
+command=`"./target/debug/agent-dosimeter" "--root" "/tmp/.tmpeTZug2" "inject" "--check"`
+code=2
+stdout="OVER           MEMORY     bytes=29159 budget=20000 projected=19479 sink=16\n"
+stderr=""
+
+
+---- rsi_all_malformed_jsonl_is_incomplete_nonzero_exit stdout ----
+
+thread 'rsi_all_malformed_jsonl_is_incomplete_nonzero_exit' panicked at tests/audit_fixes.rs:538:10:
+Unexpected success
+command=`"./target/debug/agent-dosimeter" "--root" "/tmp/.tmpfc9WKR" "rsi" "--today" "2026-12-22" "/tmp/.tmpfc9WKR/r.jsonl"`
+code=0
+stdout="events=0 complete_loops=0 persisted_rate=0 correct_layer_rate=0 growth=0 recurrences=0 repeated_instructions=0\n"
+stderr="warning: 2 malformed lines skipped\n"
+
+
+---- score_unknown_entry_kind_is_reported_not_silently_other stdout ----
+
+thread 'score_unknown_entry_kind_is_reported_not_silently_other' panicked at tests/audit_fixes.rs:588:13:
+unknown kinds must be reported: {"session":null,"window_chars":71,"live_chars":71,"score":100.0,"band":"clean","dimensions":[{"name":"occupancy","value":71.0,"max_points":20.0,"points":20.0},{"name":"signal_share","value":0.5633802816901409,"max_points":25.0,"points":25.0},{"name":"process_noise","value":0.0,"max_points":20.0,"points":20.0},{"name":"tool_share","value":0.0,"max_points":15.0,"points":15.0},{"name":"short_ack_rate","value":0.0,"max_points":10.0,"points":10.0},{"name":"exact_duplicate_share","value":0.0,"max_points":5.0,"points":5.0},{"name":"compactions","value":0.0,"max_points":5.0,"points":5.0}],"shares":{"exact_duplicate":0.0,"process_noise":0.0,"short_ack":0.0,"signal":0.5634,"tool":0.0},"note":"composition health, not measured intelligence; read together with item count"}
+
+---- rsi_empty_jsonl_is_incomplete_nonzero_exit stdout ----
+
+thread 'rsi_empty_jsonl_is_incomplete_nonzero_exit' panicked at tests/audit_fixes.rs:520:10:
+Unexpected success
+command=`"./target/debug/agent-dosimeter" "--root" "/tmp/.tmpPhaHv3" "rsi" "--today" "2026-12-22" "/tmp/.tmpPhaHv3/r.jsonl"`
+code=0
+stdout="events=0 complete_loops=0 persisted_rate=0 correct_layer_rate=0 growth=0 recurrences=0 repeated_instructions=0\n"
+stderr=""
+
+
+---- serve_refuses_non_loopback_bind stdout ----
+
+thread 'serve_refuses_non_loopback_bind' panicked at tests/audit_fixes.rs:448:10:
+Unexpected stderr, failed ((var.contains(loopback) || var.contains(回环)) || var.contains(127.0.0.1))
+├── var as str: error: unrecognized subcommand 'serve'
+│   
+│     tip: a similar subcommand exists: 'score'
+│   
+│   Usage: agent-dosimeter [OPTIONS] <COMMAND>
+│   
+│   For more information, try '--help'.
+├── (var.contains(loopback) || var.contains(回环))
+│   ├── var.contains(loopback)
+│   │   └── var: error: unrecognized subcommand 'serve'
+│   │       
+│   │         tip: a similar subcommand exists: 'score'
+│   │       
+│   │       Usage: agent-dosimeter [OPTIONS] <COMMAND>
+│   │       
+│   │       For more information, try '--help'.
+│   └── var.contains(回环)
+│       └── var: error: unrecognized subcommand 'serve'
+│           
+│             tip: a similar subcommand exists: 'score'
+│           
+│           Usage: agent-dosimeter [OPTIONS] <COMMAND>
+│           
+│           For more information, try '--help'.
+└── var.contains(127.0.0.1)
+    └── var: error: unrecognized subcommand 'serve'
+        
+          tip: a similar subcommand exists: 'score'
+        
+        Usage: agent-dosimeter [OPTIONS] <COMMAND>
+        
+        For more information, try '--help'.
+
+command=`"./target/debug/agent-dosimeter" "--root" "./evidence/demo-outputs" "serve" "--bind" "0.0.0.0" "--port" "0"`
+code=2
+stdout=""
+stderr=```
+error: unrecognized subcommand \'serve\'
+
+  tip: a similar subcommand exists: \'score\'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try \'--help\'.
+```
+
+
+
+---- unused_libc_geteuid_is_removed stdout ----
+
+thread 'unused_libc_geteuid_is_removed' panicked at tests/audit_fixes.rs:608:5:
+dead unsafe fn libc_geteuid must be removed
+
+---- weekly_empty_array_is_incomplete_nonzero_exit stdout ----
+
+thread 'weekly_empty_array_is_incomplete_nonzero_exit' panicked at tests/audit_fixes.rs:502:10:
+Unexpected success
+command=`"./target/debug/agent-dosimeter" "--root" "/tmp/.tmpGKS8Mf" "weekly" "/tmp/.tmpGKS8Mf/w.json"`
+code=0
+stdout="data_completeness=None unreviewed=[]\n"
+stderr=""
+
+
+---- inject_fix_refuses_symlink_archive_outside_root stdout ----
+
+thread 'inject_fix_refuses_symlink_archive_outside_root' panicked at tests/audit_fixes.rs:320:5:
+assertion `left == right` failed: must not write through symlink outside root; stderr= stdout=FIXED          MEMORY     bytes=29159 budget=20000 projected=19415 sink=16 ->19415B
+
+  left: 0
+ right: 1
+
+---- weekly_empty_object_is_incomplete_nonzero_exit stdout ----
+
+thread 'weekly_empty_object_is_incomplete_nonzero_exit' panicked at tests/audit_fixes.rs:490:10:
+Unexpected success
+command=`"./target/debug/agent-dosimeter" "--root" "/tmp/.tmpdZIqnf" "weekly" "/tmp/.tmpdZIqnf/w.json"`
+code=0
+stdout="data_completeness=None unreviewed=[]\n"
+stderr=""
+
+
+---- workbench_apis_are_read_only_and_cap_bodies stdout ----
+
+thread 'workbench_apis_are_read_only_and_cap_bodies' panicked at tests/audit_fixes.rs:373:5:
+server banner: ""
+
+---- nightly_default_does_not_create_or_append_history stdout ----
+
+thread 'nightly_default_does_not_create_or_append_history' panicked at tests/audit_fixes.rs:137:5:
+nightly without --fix must not create history file
+
+---- workbench_serves_interactive_offline_ui stdout ----
+
+thread 'workbench_serves_interactive_offline_ui' panicked at tests/audit_fixes.rs:373:5:
+server banner: ""
+
+
+failures:
+    config_rejects_absolute_sink_archive
+    config_rejects_parent_state_dir
+    config_rejects_relative_parent_sink_archive
+    gates_empty_array_is_unreviewed_warn_not_pass
+    gates_empty_object_is_unreviewed_warn_not_pass
+    gates_empty_turns_is_unreviewed_warn_not_pass
+    gates_library_empty_turns_status_is_warn
+    gates_unknown_only_object_is_unreviewed_warn_not_pass
+    inject_check_and_fix_together_is_usage_error
+    inject_fix_refuses_symlink_archive_outside_root
+    nightly_default_does_not_create_or_append_history
+    parity_with_python_source_guard_is_ignored_by_default
+    rsi_all_malformed_jsonl_is_incomplete_nonzero_exit
+    rsi_empty_jsonl_is_incomplete_nonzero_exit
+    score_unknown_entry_kind_is_reported_not_silently_other
+    serve_refuses_non_loopback_bind
+    unused_libc_geteuid_is_removed
+    weekly_empty_array_is_incomplete_nonzero_exit
+    weekly_empty_object_is_incomplete_nonzero_exit
+    workbench_apis_are_read_only_and_cap_bodies
+    workbench_serves_interactive_offline_ui
+
+test result: FAILED. 0 passed; 21 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `--test audit_fixes`

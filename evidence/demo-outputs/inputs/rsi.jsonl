@@ -1,0 +1,3 @@
+{"id":"r1","date":"2026-11-01","class":"C3","root_cause":"route-miss","stations":["output","verdict","attribution","encoding","verification"],"layer":"text","persisted":true,"attribution_correct":true,"status":"verified"}
+{"id":"r2","date":"2026-12-02","class":"C3","root_cause":"route-miss","stations":["output","verdict"],"layer":"text","persisted":false,"attribution_correct":true,"status":"open","repeated_instruction":true}
+{"id":"r3","date":"2026-12-03","class":"C5","root_cause":"missing-fact","stations":["output","verdict","attribution","encoding"],"layer":"lint","persisted":true,"attribution_correct":false,"status":"encoded"}

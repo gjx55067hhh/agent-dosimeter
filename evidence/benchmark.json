@@ -1,0 +1,28 @@
+{
+ "runs": 9,
+ "note": "Synthetic fixtures; median wall-clock per invocation including process start-up.",
+ "rows": [
+  {
+   "label": "check, ~45 KB memory",
+   "bytes": 45094,
+   "python_ms": 29.12,
+   "rust_ms": 1.97,
+   "speedup": 14.75
+  },
+  {
+   "label": "fix, ~45 KB memory",
+   "bytes": 45094,
+   "python_ms": 30.88,
+   "rust_ms": 3.13,
+   "speedup": 9.88
+  },
+  {
+   "label": "fix, ~3.4 MB memory",
+   "bytes": 3381352,
+   "python_ms": 306.89,
+   "rust_ms": 398.21,
+   "speedup": 0.77
+  }
+ ],
+ "python": "Python 3.13.5"
+}

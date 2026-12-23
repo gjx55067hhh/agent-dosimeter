@@ -1,0 +1,1 @@
+{"sessions":[{"handoff_user_ratio":78.7,"mean_reply_len":825,"session":"main-demo","short_reply_share":7.7,"tools_per_turn":7.96},{"handoff_user_ratio":29.1,"mean_reply_len":328,"session":"lane-b-demo","short_reply_share":44.8,"tools_per_turn":3.64},{"handoff_user_ratio":93.3,"mean_reply_len":111,"session":"lane-c-demo","short_reply_share":78.6,"tools_per_turn":1.44}]}
