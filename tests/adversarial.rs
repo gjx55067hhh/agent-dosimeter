@@ -131,14 +131,17 @@ fn guard_scales_to_large_files_quickly() {
 #[test]
 fn guard_readonly_target_reports_error_and_keeps_original() {
     use std::os::unix::fs::PermissionsExt;
-    let uid: u32 = fs::read_to_string("/proc/self/status")
-        .unwrap()
-        .lines()
-        .find(|l| l.starts_with("Uid:"))
-        .and_then(|l| l.split_whitespace().nth(2))
-        .unwrap()
-        .parse()
-        .unwrap();
+    // /proc only exists on Linux; id -u works on every Unix.
+    let uid: u32 = String::from_utf8_lossy(
+        &std::process::Command::new("id")
+            .arg("-u")
+            .output()
+            .unwrap()
+            .stdout,
+    )
+    .trim()
+    .parse()
+    .unwrap();
     if uid == 0 {
         return; // root bypasses permission bits
     }

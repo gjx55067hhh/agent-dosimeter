@@ -241,7 +241,11 @@ path = "MEMORY.md"
 budget_bytes = 20000
 sink_archive = "{}"
 "#,
-            td.path().join("abs_arch").display()
+            td.path()
+                .join("abs_arch")
+                .display()
+                .to_string()
+                .replace('\\', "\\\\")
         ),
     );
     write(root, "MEMORY.md", "# M\n");
@@ -832,7 +836,8 @@ fn committed_demo_outputs_match_current_binary() {
         if let Ok(rel) = canon.strip_prefix(env!("CARGO_MANIFEST_DIR")) {
             s = s.replace(&rel.to_string_lossy().to_string(), "<demo>");
         }
-        s
+        // Git may check text files out with CRLF on Windows; compare content only.
+        s.replace("\r\n", "\n")
     };
     assert_eq!(
         norm(&out.join("demo-output.txt"), &out),
