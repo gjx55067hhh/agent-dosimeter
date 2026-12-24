@@ -839,7 +839,12 @@ fn committed_demo_outputs_match_current_binary() {
         // Git may check text files out with CRLF on Windows; compare content only.
         let s = s.replace("\r\n", "\n");
         // Paths printed by the binary use the platform separator.
-        s.replace("<demo>\\", "<demo>/")
+        let s = s.replace("<demo>\\", "<demo>/");
+        // The committed transcript records the repo-relative demo directory.
+        // On Windows canonicalize yields a \\?\\ verbatim path, so the
+        // manifest-relative replacement above does not match it.
+        s.replace("evidence/demo-outputs", "<demo>")
+            .replace("evidence\\demo-outputs", "<demo>")
     };
     assert_eq!(
         norm(&out.join("demo-output.txt"), &out),
