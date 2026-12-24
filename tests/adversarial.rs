@@ -36,10 +36,7 @@ fn clause_cap_never_splits_multibyte_and_respects_cap() {
             "混合mixed，分句；更多内容。结束——",
         ] {
             let out = clause_cap(s, cap);
-            assert!(
-                out.len() <= cap.max(0) || s.len() <= cap,
-                "cap {cap}: {out:?}"
-            );
+            assert!(out.len() <= cap || s.len() <= cap, "cap {cap}: {out:?}");
             assert!(
                 s.starts_with(out.trim_end_matches(['，', ',', '、', '；', ';']))
                     || out.is_empty()
