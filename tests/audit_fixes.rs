@@ -837,7 +837,9 @@ fn committed_demo_outputs_match_current_binary() {
             s = s.replace(&rel.to_string_lossy().to_string(), "<demo>");
         }
         // Git may check text files out with CRLF on Windows; compare content only.
-        s.replace("\r\n", "\n")
+        let s = s.replace("\r\n", "\n");
+        // Paths printed by the binary use the platform separator.
+        s.replace("<demo>\\", "<demo>/")
     };
     assert_eq!(
         norm(&out.join("demo-output.txt"), &out),
@@ -860,9 +862,23 @@ fn committed_demo_outputs_match_current_binary() {
         if rel == "demo-output.txt" {
             continue;
         }
+        let fresh_bytes = fs::read(out.join(&rel)).unwrap();
+        let committed_bytes = fs::read(committed.join(&rel)).unwrap();
+        let text_like = !rel.ends_with(".png")
+            && std::str::from_utf8(&fresh_bytes).is_ok()
+            && std::str::from_utf8(&committed_bytes).is_ok();
+        let strip = |b: Vec<u8>| -> Vec<u8> {
+            if text_like {
+                String::from_utf8_lossy(&b)
+                    .replace("\r\n", "\n")
+                    .into_bytes()
+            } else {
+                b
+            }
+        };
         assert_eq!(
-            fs::read(out.join(&rel)).unwrap(),
-            fs::read(committed.join(&rel)).unwrap(),
+            strip(fresh_bytes),
+            strip(committed_bytes),
             "{rel} differs from a fresh demo run"
         );
     }
