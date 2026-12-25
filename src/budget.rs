@@ -1,4 +1,6 @@
-//! Ten-slot injection budget audit (F1).
+//! Injection slot budget audit (F1) over the slots configured in
+//! `dosimeter.toml`. Any number of slots is supported; the built-in 10-slot
+//! layout is only the default reference template.
 
 use std::fs;
 use std::path::Path;

@@ -1,4 +1,4 @@
-# Agent Dosimeter — FINAL_RELEASE_SPEC (local release candidate v0.1.0)
+# Agent Dosimeter — FINAL_RELEASE_SPEC (local release candidate v0.2.0)
 
 Status: local release candidate for independent audit. Nothing has been
 published to GitHub, crates.io or PyPI.
@@ -33,7 +33,8 @@ control plane: measure → diagnose → tune → renew.
 
 | Requirement | Delivered | Where |
 |---|---|---|
-| F1 ten-slot budgets | yes | `src/budget.rs`, `budget` |
+| F1 per-slot injection budgets (configurable slots; default reference template has ten) | yes | `src/budget.rs`, `budget` |
+| Session IQ (`iq`, added in 0.2.0) | yes | `src/iq.rs`, `iq` |
 | F2 injection guard | yes, check/fix, backup, verify, rollback | `src/inject.rs` |
 | F3 session dose | yes | `src/dose.rs` |
 | F4 composition score | yes | `src/score.rs` |
@@ -235,3 +236,57 @@ but it is assembled from parts instead of being written out.
 
 The committed demo outputs were regenerated with the current binary; a test
 compares them with a fresh demo run (ignoring timestamps and the output path).
+
+## 10. Version 0.2.0: session IQ and configurable slots
+
+### `iq` command
+
+```text
+agent-dosimeter iq [FILE | -] [--demo [degraded|clean]] [--window-chars N] [--strict] [--json]
+```
+
+- Session IQ equals the composition score (0–100) of the existing `score`
+  engine. Bands: >= 80 healthy, >= 65 watch, >= 50 degraded,
+  >= 35 defensive_risk, below 35 critical (the `score` bands clean / usable /
+  dirty / defensive_risk / dumb, renamed for the readout).
+- Native snapshot input gives exactly the same score as `score FILE`
+  (clean demo 95.0, noisy demo 42.0).
+- Transcripts are converted into composition items: user/assistant turns,
+  tool results and tool calls as `tool`, system/developer as `developer`,
+  user messages starting with a handoff marker as `handoff`, compaction
+  markers counted as compactions. In Markdown, fenced code blocks are `tool`.
+- Defensive health is computed with the existing `health` engine from
+  aggregates derived from the items (mean assistant reply length, short reply
+  share under 150 chars, handoff/user ratio, tool items per user turn). It is
+  reported alongside the band and does not change it, because snapshots that
+  do not record tool calls would otherwise look defensive.
+- Native health aggregates have no composition items. Their IQ is an index
+  over the four aggregates using the same interpolation helpers:
+  mean reply length (35 points, full at >= 400, zero at <= 100), short reply
+  share (25, full at <= 15%, zero at >= 80%), handoff/user ratio (15, full at
+  <= 5, zero at >= 50), tools per turn (25, full at >= 1, zero at 0). The band
+  is never better than the health verdict. When several sessions are present,
+  the worst verdict is reported.
+- `--window-chars` (default 200000) only sets the denominator of the reported
+  window occupancy. The occupancy dimension of the score keeps its fixed
+  thresholds (full points at or below 60,000 live chars).
+- Exit codes: without `--strict`, 0 when a readout is produced; with
+  `--strict`, 0 only for healthy and 1 otherwise. Input errors exit 1.
+- Read-only, no network. `demo` output is unchanged, so
+  `evidence/demo-outputs/` was not regenerated.
+
+### Configurable injection slots
+
+`dosimeter.toml` `[[slots]]` accepts any number of slots with any relative
+paths. The built-in 10-slot layout is one default reference template for one
+runtime layout, not a requirement. `examples/dosimeter.custom-slots.toml`
+shows a three-slot coding-agent configuration. `budget` and `inject`
+behaviour is unchanged.
+
+### Boundaries
+
+- Transcript parsing is heuristic. Runtimes with unusual export shapes may be
+  classified as plain text; check `input_format` in `--json` output.
+- Session IQ is a context-health composition score, not a measurement of
+  model intelligence.
+- Character counts are Unicode scalar values, as in `score`.

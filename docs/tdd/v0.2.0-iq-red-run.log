@@ -1,0 +1,297 @@
+Red phase: cargo test --locked --test iq_command (before implementing iq)
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running tests/iq_command.rs (target/debug/deps/iq_command-fa09d86d4673433d)
+
+running 25 tests
+test examples_include_custom_slot_config ... FAILED
+test iq_demo_human_readout_is_scannable ... FAILED
+test iq_demo_clean_sample_is_healthy ... FAILED
+test iq_demo_conflicts_with_file ... ok
+test iq_demo_json_has_full_structure ... FAILED
+test iq_empty_file_is_a_clean_error ... FAILED
+test iq_codex_rollout_jsonl ... FAILED
+test budget_flags_over_budget_custom_slot ... ok
+test iq_clean_claude_code_jsonl_scores_higher_than_degraded ... FAILED
+test iq_malformed_json_and_jsonl_are_clean_errors ... FAILED
+test iq_native_health_aggregates_are_supported ... FAILED
+test iq_native_noisy_snapshot_is_degraded ... FAILED
+test iq_native_clean_snapshot_matches_score_engine ... FAILED
+test iq_nonexistent_file_is_a_clean_error ... FAILED
+test iq_openai_chat_array_and_messages_object ... FAILED
+test iq_is_read_only_and_deterministic ... ok
+test iq_reads_stdin_with_dash ... FAILED
+test iq_plain_markdown_transcript ... FAILED
+test version_is_bumped_consistently ... FAILED
+test readmes_document_iq_and_configurable_slots ... FAILED
+test iq_strict_exit_codes ... FAILED
+test iq_without_input_is_a_clean_error ... FAILED
+test iq_window_chars_changes_occupancy_and_zero_is_rejected ... FAILED
+test budget_accepts_arbitrary_slot_counts_from_config ... ok
+test iq_huge_duplicate_noise_scores_low_without_panic ... FAILED
+
+failures:
+
+---- examples_include_custom_slot_config stdout ----
+
+thread 'examples_include_custom_slot_config' panicked at tests/iq_command.rs:546:39:
+examples/dosimeter.custom-slots.toml: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- iq_demo_human_readout_is_scannable stdout ----
+
+thread 'iq_demo_human_readout_is_scannable' panicked at tests/iq_command.rs:147:5:
+assertion `left == right` failed: stdout= stderr=error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+  left: 2
+ right: 0
+
+---- iq_demo_clean_sample_is_healthy stdout ----
+
+thread 'iq_demo_clean_sample_is_healthy' panicked at tests/iq_command.rs:40:9:
+not JSON (EOF while parsing a value at line 1 column 0): args=["iq", "--demo", "clean", "--json"] code=2 out= err=error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- iq_demo_json_has_full_structure stdout ----
+
+thread 'iq_demo_json_has_full_structure' panicked at tests/iq_command.rs:40:9:
+not JSON (EOF while parsing a value at line 1 column 0): args=["iq", "--demo", "--json"] code=2 out= err=error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- iq_empty_file_is_a_clean_error stdout ----
+
+thread 'iq_empty_file_is_a_clean_error' panicked at tests/iq_command.rs:422:5:
+error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- iq_codex_rollout_jsonl stdout ----
+
+thread 'iq_codex_rollout_jsonl' panicked at tests/iq_command.rs:40:9:
+not JSON (EOF while parsing a value at line 1 column 0): args=["iq", "/tmp/.tmplODhJy/rollout.jsonl", "--json"] code=2 out= err=error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- iq_clean_claude_code_jsonl_scores_higher_than_degraded stdout ----
+
+thread 'iq_clean_claude_code_jsonl_scores_higher_than_degraded' panicked at tests/iq_command.rs:40:9:
+not JSON (EOF while parsing a value at line 1 column 0): args=["iq", "/tmp/.tmpdiKo5h/clean.jsonl", "--json"] code=2 out= err=error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- iq_malformed_json_and_jsonl_are_clean_errors stdout ----
+
+thread 'iq_malformed_json_and_jsonl_are_clean_errors' panicked at tests/iq_command.rs:439:5:
+error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- iq_native_health_aggregates_are_supported stdout ----
+
+thread 'iq_native_health_aggregates_are_supported' panicked at tests/iq_command.rs:40:9:
+not JSON (EOF while parsing a value at line 1 column 0): args=["iq", "/tmp/.tmpaDzBBK/one.json", "--json"] code=2 out= err=error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- iq_native_noisy_snapshot_is_degraded stdout ----
+
+thread 'iq_native_noisy_snapshot_is_degraded' panicked at tests/iq_command.rs:40:9:
+not JSON (EOF while parsing a value at line 1 column 0): args=["iq", "<checkout>/agent-dosimeter/evidence/demo-outputs/inputs/context-noisy.json", "--json"] code=2 out= err=error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- iq_native_clean_snapshot_matches_score_engine stdout ----
+
+thread 'iq_native_clean_snapshot_matches_score_engine' panicked at tests/iq_command.rs:40:9:
+not JSON (EOF while parsing a value at line 1 column 0): args=["iq", "<checkout>/agent-dosimeter/evidence/demo-outputs/inputs/context-clean.json", "--json"] code=2 out= err=error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- iq_nonexistent_file_is_a_clean_error stdout ----
+
+thread 'iq_nonexistent_file_is_a_clean_error' panicked at tests/iq_command.rs:462:5:
+error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- iq_openai_chat_array_and_messages_object stdout ----
+
+thread 'iq_openai_chat_array_and_messages_object' panicked at tests/iq_command.rs:40:9:
+not JSON (EOF while parsing a value at line 1 column 0): args=["iq", "/tmp/.tmpMExCvY/chat.json", "--json"] code=2 out= err=error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- iq_reads_stdin_with_dash stdout ----
+
+thread 'iq_reads_stdin_with_dash' panicked at tests/iq_command.rs:364:5:
+assertion `left == right` failed: error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+  left: 2
+ right: 0
+
+---- iq_plain_markdown_transcript stdout ----
+
+thread 'iq_plain_markdown_transcript' panicked at tests/iq_command.rs:40:9:
+not JSON (EOF while parsing a value at line 1 column 0): args=["iq", "/tmp/.tmpn6JMDG/session.md", "--json"] code=2 out= err=error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- version_is_bumped_consistently stdout ----
+
+thread 'version_is_bumped_consistently' panicked at tests/iq_command.rs:588:5:
+[package]
+name = "agent-dosimeter"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+description = "Context-health control plane for long-running agents: injection budgets, session dose, composition score, gates, RSI and weekly audits"
+readme = "README.md"
+keywords = ["agents", "context", "llm", "audit", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+include = [
+  "/src/**",
+  "/tests/**",
+  "/docs/**",
+  "/examples/**",
+  "/README.md",
+  "/README.zh-CN.md",
+  "/LICENSE-MIT",
+  "/LICENSE-APACHE",
+  "/Cargo.toml",
+  "/Cargo.lock",
+  "/evidence/demo-outputs/**",
+  "/FINAL_RELEASE_SPEC.md",
+  "/CHANGELOG.md",
+  "/assets/**",
+]
+
+[dependencies]
+chrono = "0.4.46"
+clap = { version = "4.6.10", features = ["derive"] }
+regex = "1.13.2"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+toml = "1.2.3"
+
+[dev-dependencies]
+assert_cmd = "2.2.2"
+predicates = "3.1.4"
+tempfile = "3.27.0"
+
+
+---- readmes_document_iq_and_configurable_slots stdout ----
+
+thread 'readmes_document_iq_and_configurable_slots' panicked at tests/iq_command.rs:560:9:
+README.md documents iq
+
+---- iq_strict_exit_codes stdout ----
+
+thread 'iq_strict_exit_codes' panicked at tests/iq_command.rs:405:5:
+assertion `left == right` failed
+  left: 2
+ right: 0
+
+---- iq_without_input_is_a_clean_error stdout ----
+
+thread 'iq_without_input_is_a_clean_error' panicked at tests/iq_command.rs:199:5:
+error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- iq_window_chars_changes_occupancy_and_zero_is_rejected stdout ----
+
+thread 'iq_window_chars_changes_occupancy_and_zero_is_rejected' panicked at tests/iq_command.rs:40:9:
+not JSON (EOF while parsing a value at line 1 column 0): args=["iq", "/tmp/.tmp1c9sMr/c.jsonl", "--json"] code=2 out= err=error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+---- iq_huge_duplicate_noise_scores_low_without_panic stdout ----
+
+thread 'iq_huge_duplicate_noise_scores_low_without_panic' panicked at tests/iq_command.rs:40:9:
+not JSON (EOF while parsing a value at line 1 column 0): args=["iq", "/tmp/.tmpybf9S2/huge.jsonl", "--json"] code=2 out= err=error: unrecognized subcommand 'iq'
+
+Usage: agent-dosimeter [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+
+
+failures:
+    examples_include_custom_slot_config
+    iq_clean_claude_code_jsonl_scores_higher_than_degraded
+    iq_codex_rollout_jsonl
+    iq_demo_clean_sample_is_healthy
+    iq_demo_human_readout_is_scannable
+    iq_demo_json_has_full_structure
+    iq_empty_file_is_a_clean_error
+    iq_huge_duplicate_noise_scores_low_without_panic
+    iq_malformed_json_and_jsonl_are_clean_errors
+    iq_native_clean_snapshot_matches_score_engine
+    iq_native_health_aggregates_are_supported
+    iq_native_noisy_snapshot_is_degraded
+    iq_nonexistent_file_is_a_clean_error
+    iq_openai_chat_array_and_messages_object
+    iq_plain_markdown_transcript
+    iq_reads_stdin_with_dash
+    iq_strict_exit_codes
+    iq_window_chars_changes_occupancy_and_zero_is_rejected
+    iq_without_input_is_a_clean_error
+    readmes_document_iq_and_configurable_slots
+    version_is_bumped_consistently
+
+test result: FAILED. 4 passed; 21 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `--test iq_command`

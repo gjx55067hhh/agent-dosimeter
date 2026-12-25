@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.2.0
+
+### Added
+
+- `iq`: one-click session IQ readout for a single session. Prints
+  `Session IQ: XX% (XX.X / 100)`, a band (healthy / watch / degraded /
+  defensive_risk / critical), the signal/noise breakdown, deductions ordered by
+  points lost, and fix suggestions. Inputs: native composition snapshot JSON,
+  native health aggregates JSON, JSON/JSONL message transcripts (Claude Code,
+  Codex, OpenCode-style, OpenAI/Anthropic chat arrays), and Markdown/text
+  transcripts. `iq -` reads stdin; `iq --demo` scores a built-in degraded
+  sample (`--demo clean` the clean one). `--window-chars N` sets the reference
+  window (default 200000, 0 rejected). `--json` emits structured output.
+  Without `--strict` a readout exits 0; with `--strict` exit 0 only for the
+  healthy band, otherwise 1.
+- `examples/dosimeter.custom-slots.toml`: three-slot coding-agent example.
+- `tests/iq_command.rs`; red run recorded in `docs/tdd/v0.2.0-iq-red-run.log`.
+
+### Changed
+
+- Injection slots are documented as a framework-agnostic, user-defined schema:
+  any number of slots and paths can be configured in `dosimeter.toml` for
+  Claude Code, Codex, OpenCode, OpenClaw or custom agents. The built-in
+  10-slot layout is one default reference template. Behaviour of `budget` and
+  `inject` is unchanged.
+- `budget` help text no longer says "Ten-slot".
+
+
 ## 0.1.0 (local audit-fix candidate)
 
 ### Fixed (independent audit must-fix)

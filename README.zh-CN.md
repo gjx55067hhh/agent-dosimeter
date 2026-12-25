@@ -14,7 +14,8 @@
 
 | 方面 | 命令 | 作用 |
 |---|---|---|
-| 注入预算 | `budget` | 十个槽位各有字节预算，另有总量上限。单个槽位超限即 FAIL，不会被总量掩盖。 |
+| 会话 IQ | `iq [FILE \| -] [--demo [clean]] [--json] [--strict]` | 一条命令给单个会话打 0–100 的上下文健康分，附档位、信号/噪声拆解、主要扣分项和修复建议。 |
+| 注入预算 | `budget` | `dosimeter.toml` 中配置的每个注入槽位（数量不限）各有字节预算，另有总量上限。单个槽位超限即 FAIL，不会被总量掩盖。 |
 | 注入守卫 | `inject --check` / `inject --fix` | 规划下沉；`--fix` 执行下沉。先备份，写后回读验证，失败回滚。 |
 | 会话剂量 | `dose FILE` | 文件大小 + 提交哈希代数 + 编排轮次 → 正常 / 预警 / 建议换新。不会自动换新。 |
 | 组成分 | `score FILE` | 七个维度的 0–100 分（占用、信号占比、过程噪声、工具占比、短应答、重复、压缩次数）和五个档位。 |
@@ -72,7 +73,7 @@ cat demo-out/demo-output.txt
 
 <p align="center"><img src="assets/workbench-preview.png" alt="本地交互式工作台" width="90%"></p>
 
-在合成演示里，注入守卫把 MEMORY 从 45,650 B 降到 23,201 B，十槽预算从 FAIL 变为 PASS：
+在合成演示里，注入守卫把 MEMORY 从 45,650 B 降到 23,201 B，注入槽位预算（默认的 10 槽参考模板）从 FAIL 变为 PASS：
 
 <p align="center"><img src="assets/chart-injection-budgets.png" alt="守卫前后的注入槽位大小（合成演示）" width="90%"></p>
 
@@ -80,7 +81,7 @@ cat demo-out/demo-output.txt
 
 ```bash
 cd my-agent-workspace
-agent-dosimeter init                 # 写出默认槽位和阈值的 dosimeter.toml
+agent-dosimeter init                 # 写出默认参考槽位和阈值的 dosimeter.toml
 agent-dosimeter budget
 agent-dosimeter inject --check       # 只读规划
 agent-dosimeter inject --fix         # 备份、下沉、验证，失败则回滚
@@ -89,6 +90,60 @@ agent-dosimeter dashboard --html report.html
 
 路径和阈值都在 `dosimeter.toml` 里配置。槽位路径必须是相对路径，且不能包含 `..`。
 基于会话记录的命令读取导出的 JSON，格式可以参考演示生成的 `demo-out/inputs/` 文件。
+
+### 注入槽位由你自己定义
+
+`dosimeter.toml` 是与框架无关、由用户自定义的槽位预算格式。不同智能体框架注入的文件数量和方式都不一样，所以你可以为自己的运行时声明任意数量的注入槽位（1、3、5、10、N 个）和任意相对路径：Claude Code（`CLAUDE.md`、规则和记忆文件）、Codex（`AGENTS.md`）、OpenCode、OpenClaw 或自定义智能体都可以。`init` 写出的内置 10 槽布局只是一个默认参考模板，不是固定要求。`budget`、`inject`、`nightly`、`shift-left` 和 `dashboard` 都会按你配置的槽位工作。
+
+一个三槽位的编码智能体示例（另见 `examples/dosimeter.custom-slots.toml`）：
+
+```toml
+nightly_injection = ["CLAUDE.md", "AGENTS.md", "MEMORY.md"]
+
+[thresholds]
+total_budget_bytes = 49152
+
+[[slots]]
+name = "instructions"
+path = "CLAUDE.md"
+budget_bytes = 16384
+
+[[slots]]
+name = "agent-rules"
+path = "AGENTS.md"
+budget_bytes = 16384
+
+[[slots]]
+name = "memory"
+path = "MEMORY.md"
+budget_bytes = 16384
+sink_archive = "memory/topics"
+```
+
+默认参考模板有十个槽位：AGENTS、SOUL、TOOLS、IDENTITY、USER、MEMORY、PROACTIVE、people 索引、groups 索引和 ALIGNMENT（总量 105 KiB）。完整文件见 `evidence/demo-outputs/dosimeter.toml`。
+
+## 会话 IQ：一条命令测一个会话
+
+```bash
+agent-dosimeter iq --demo                 # 内置的退化样本，无需准备
+agent-dosimeter iq --demo clean           # 内置的干净样本
+agent-dosimeter iq session.jsonl          # 自动识别输入格式
+agent-dosimeter iq session.md
+cat session.jsonl | agent-dosimeter iq -  # 从标准输入读取
+agent-dosimeter iq session.jsonl --json   # 结构化输出
+agent-dosimeter iq session.jsonl --strict # 档位不是 healthy 时退出码为 1
+```
+
+`iq` 输出 `Session IQ: XX% (XX.X / 100)`，附档位（Healthy、Watch、Degraded、Defensive Risk、Critical）、信号/噪声拆解（相对 `--window-chars` 的窗口占用，默认 200,000；用户信号占比、过程噪声、工具输出占比、短应答率、重复占比、压缩次数）、按扣分多少排序的主要扣分项，以及具体建议。
+
+自动识别的输入（全部在本地只读处理）：
+
+- 原生组成快照 JSON（`score` 的输入，含 `items`）。IQ 分与 `score` 的结果完全一致。
+- 原生防御性健康汇总（`health` 的输入）。这类输入没有组成条目，IQ 分是基于四个健康汇总指标的指数，档位不会好于健康判定。
+- 常见智能体运行时的 JSON 或 JSONL 消息记录：Claude Code JSONL、Codex rollout JSONL、OpenCode 风格的 `info`/`parts` 记录，以及 OpenAI/Anthropic 聊天数组或 `{"messages": [...]}` 对象，包括 `tool_use` / `tool_result` 块和压缩标记。
+- 纯 Markdown 或文本会话记录，带 `## User`、`**Assistant:**` 或 `User:` 这样的轮次标题；围栏代码块计为工具输出。
+
+退出码：不加 `--strict` 时，只要成功给出结果就退出 0，与档位无关。加 `--strict` 时，只有 Healthy 档退出 0，Watch、Degraded、Defensive Risk、Critical 退出 1。输入错误（文件不存在、输入为空、JSON/JSONL 格式错误、`--window-chars 0`）退出 1。会话 IQ 衡量的是上下文健康度，不是模型智能。
 
 任意命令加 `--json` 即可输出机器可读结果。
 

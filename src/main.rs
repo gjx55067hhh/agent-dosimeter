@@ -36,7 +36,8 @@ enum Cmd {
         #[arg(long)]
         force: bool,
     },
-    /// Ten-slot injection budget audit.
+    /// Injection slot budget audit over the slots configured in dosimeter.toml
+    /// (any number of slots; the built-in 10-slot layout is only the default template).
     Budget,
     /// Injection guard: check (default) or fix by sinking long entries.
     Inject {
@@ -168,6 +169,24 @@ enum Cmd {
         #[arg(long, default_value_t = 8765)]
         port: u16,
     },
+    /// One-click session IQ: 0-100 context-health score, band, deductions and fixes.
+    ///
+    /// Reads a native snapshot / health JSON, a JSON or JSONL message transcript
+    /// (Claude Code, Codex, OpenCode, OpenClaw, OpenAI/Anthropic chat), or a
+    /// Markdown/text transcript. Use FILE, - for stdin, or --demo. Read-only.
+    Iq {
+        /// Session file, or - for stdin. Omit when using --demo.
+        file: Option<PathBuf>,
+        /// Built-in synthetic sample: degraded (default) or clean.
+        #[arg(long, value_name = "SAMPLE", num_args = 0..=1, default_missing_value = "degraded", conflicts_with = "file")]
+        demo: Option<String>,
+        /// Reference context window size in characters.
+        #[arg(long, default_value_t = agent_dosimeter::iq::DEFAULT_WINDOW_CHARS)]
+        window_chars: usize,
+        /// Exit 1 unless the band is healthy (without --strict a readout exits 0).
+        #[arg(long)]
+        strict: bool,
+    },
     /// Build a synthetic demo workspace and run the pipeline.
     Demo {
         /// Output directory for the synthetic workspace.
@@ -252,8 +271,24 @@ fn run(cli: Cli) -> Result<i32, String> {
         agent_dosimeter::workbench::serve(&root, &cfg, bind, *port)?;
         return Ok(0);
     }
+    if let Cmd::Iq {
+        file,
+        demo,
+        window_chars,
+        strict,
+    } = &cli.cmd
+    {
+        return run_iq(
+            &root,
+            file.as_deref(),
+            demo.as_deref(),
+            *window_chars,
+            *strict,
+            json,
+        );
+    }
     match cli.cmd {
-        Cmd::Init { .. } | Cmd::Demo { .. } | Cmd::Serve { .. } => unreachable!(),
+        Cmd::Init { .. } | Cmd::Demo { .. } | Cmd::Serve { .. } | Cmd::Iq { .. } => unreachable!(),
         Cmd::Budget => {
             let r =
                 agent_dosimeter::budget::budget_audit(&root, &cfg).map_err(|e| e.to_string())?;
@@ -990,6 +1025,57 @@ fn demo(out: &Path) -> Result<i32, String> {
     fs::write(out.join("demo-output.txt"), log).map_err(|e| e.to_string())?;
     println!("demo workspace: {} (report: report.html)", out.display());
     Ok(0)
+}
+
+fn run_iq(
+    root: &Path,
+    file: Option<&Path>,
+    demo: Option<&str>,
+    window_chars: usize,
+    strict: bool,
+    json: bool,
+) -> Result<i32, String> {
+    use std::io::Read;
+    if window_chars == 0 {
+        return Err("--window-chars must be greater than 0".into());
+    }
+    let report = if let Some(sample) = demo {
+        agent_dosimeter::iq::demo(sample, window_chars)?
+    } else {
+        let Some(file) = file else {
+            return Err("iq needs a session FILE, - for stdin, or --demo".into());
+        };
+        let (text, source) = if file.as_os_str() == "-" {
+            let mut buf = Vec::new();
+            std::io::stdin()
+                .read_to_end(&mut buf)
+                .map_err(|e| format!("cannot read stdin: {e}"))?;
+            (
+                String::from_utf8(buf).map_err(|_| "stdin is not valid UTF-8".to_string())?,
+                "stdin".to_string(),
+            )
+        } else {
+            let p = resolve(root, file);
+            let bytes = fs::read(&p).map_err(|e| format!("cannot read {}: {e}", file.display()))?;
+            (
+                String::from_utf8(bytes)
+                    .map_err(|_| format!("{} is not valid UTF-8", file.display()))?,
+                file.display().to_string(),
+            )
+        };
+        agent_dosimeter::iq::analyze(&text, &source, window_chars)
+            .map_err(|e| format!("{}: {e}", source))?
+    };
+    if json {
+        print_json(&report);
+    } else {
+        print!("{}", agent_dosimeter::iq::render(&report));
+    }
+    Ok(if strict && !agent_dosimeter::iq::is_healthy(report.band) {
+        1
+    } else {
+        0
+    })
 }
 
 fn main() -> ExitCode {

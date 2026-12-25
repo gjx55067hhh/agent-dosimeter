@@ -1,5 +1,9 @@
 //! Workspace configuration (`dosimeter.toml`). Defaults reproduce the
 //! thresholds of the source mechanisms.
+//!
+//! `slots` is a framework-agnostic, user-defined list: declare any number of
+//! injection slots and paths for your own agent runtime. The built-in slots
+//! from `Config::default_slots` are one default reference template.
 
 use std::path::{Path, PathBuf};
 

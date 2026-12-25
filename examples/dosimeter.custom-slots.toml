@@ -1,0 +1,43 @@
+# Custom injection slots for a coding agent (framework-agnostic example).
+#
+# dosimeter.toml is a user-defined slot budget schema: declare any number of
+# [[slots]] entries (1, 3, 5, 10, N), each with the file path your own agent
+# runtime injects. This example uses three slots typical of a coding agent:
+# project instructions, agent rules, and a memory file.
+#
+# Other runtimes map the same way, for example:
+#   Claude Code : CLAUDE.md, .claude/rules/*.md, memory files
+#   Codex       : AGENTS.md
+#   OpenCode    : AGENTS.md, opencode config instruction files
+#   OpenClaw    : its workspace bootstrap / memory files
+#   custom      : whatever files your runtime injects into the context
+#
+# The built-in 10-slot layout written by "agent-dosimeter init" is only one
+# default reference template, not a requirement.
+#
+# Use it with: agent-dosimeter --config examples/dosimeter.custom-slots.toml budget
+# Slot paths are relative to the workspace root and may not contain "..".
+
+nightly_injection = ["CLAUDE.md", "AGENTS.md", "MEMORY.md"]
+
+[thresholds]
+total_budget_bytes = 49152
+
+[[slots]]
+name = "instructions"
+path = "CLAUDE.md"
+budget_bytes = 16384
+sink_kind = "Bullet"
+
+[[slots]]
+name = "agent-rules"
+path = "AGENTS.md"
+budget_bytes = 16384
+sink_kind = "Bullet"
+
+[[slots]]
+name = "memory"
+path = "MEMORY.md"
+budget_bytes = 16384
+sink_archive = "memory/topics"
+sink_kind = "Bullet"

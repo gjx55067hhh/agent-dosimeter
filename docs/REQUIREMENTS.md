@@ -31,7 +31,7 @@ Agent Dosimeter turns that into one installable control plane:
 
 | ID | Requirement | Source mechanism |
 |---|---|---|
-| F1 | Per-slot injection budgets: ten slots with individual byte budgets and a 105 KiB total; per-slot over-budget is FAIL (the old six-file total WARN hid per-slot overflow). | shift_left_audit SLOTS |
+| F1 | Per-slot injection budgets: configurable slots (the default reference template has ten slots) with individual byte budgets and a 105 KiB total; per-slot over-budget is FAIL (the old six-file total WARN hid per-slot overflow). | shift_left_audit SLOTS |
 | F2 | Injection guard for the two growable slots (memory 35 KiB, alignment 12 KiB): check-only by default; `--fix` sinks the longest eligible entries into a dated archive, leaves a stub with title + pointer, protects rule lines / headings / already-sunk lines, backs up first, verifies after write, rolls back on failure, reports "unfixable" instead of hard-cutting, isolates per-slot errors. | inject_guard.py |
 | F3 | Session dose check: bytes/10 KiB + distinct 7-hex commit generations/5 + orchestration-round markers/3 → normal / warning (≥5) / propose renewal (≥8, exit 2). Never performs renewal itself. | dose_check.py |
 | F4 | Context composition score (0–100) over seven dimensions with linear interpolation between full-score and zero-score lines, and five bands. | context-intelligence report |

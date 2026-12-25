@@ -40,7 +40,7 @@ Sinkable: MEMORY (bullet entries) and ALIGNMENT (paragraph entries).
 | Command | Purpose | Exit |
 |---|---|---|
 | `init [--root DIR]` | write default dosimeter.toml | 0 / 1 |
-| `budget [--json]` | ten-slot injection budget audit | 0, 2 over/missing |
+| `budget [--json]` | injection slot budget audit (configured slots; default template has ten) | 0, 2 over/missing |
 | `inject [--check\|--fix] [--today D] [--margin N]` | injection guard | 0, 2 over/unfixable/missing, 3 rollback/error |
 | `dose FILE [--marker M]` | session dose score | 0, 2 propose renewal |
 | `score FILE` | context composition score | 0, 1 |

@@ -19,6 +19,7 @@ pub mod gates;
 pub mod halflife;
 pub mod health;
 pub mod inject;
+pub mod iq;
 pub mod nightly;
 pub mod reply;
 pub mod rsi;
